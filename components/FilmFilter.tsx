@@ -4,17 +4,11 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, SlidersHorizontal, ChevronDown } from 'lucide-react';
 import supabase from '@/lib/supabaseClient';
+import { FilterState } from '@/types/film';
 
 interface Category {
   id: string;
   name: string;
-}
-
-interface FilterState {
-  categories: string[];
-  ratings: string[];
-  priceRange: [number, number];
-  sortBy: string;
 }
 
 interface FilmFilterProps {

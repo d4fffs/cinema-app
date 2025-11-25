@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { Film, Search, X, ChevronLeft, ChevronRight, Clock, Calendar, SlidersHorizontal } from 'lucide-react';
+import { Search, X, ChevronLeft, ChevronRight, Clock, Calendar, SlidersHorizontal, Film as FilmIcon } from 'lucide-react';
 import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import FilmCard from '@/components/FilmCard';
@@ -12,34 +12,7 @@ import supabase from '@/lib/supabaseClient';
 import { formatCurrency } from '@/utils/formatCurrency';
 import { useAutoRefresh } from '@/lib/hooks/useAutoRefresh';
 import { applyFiltersToFilms, getFilterCount } from '@/lib/utils/filmFilters';
-
-interface Film {
-  id: string;
-  title: string;
-  description: string;
-  duration: number;
-  price: number;
-  image_url: string | null;
-  rating: string;
-  status: string;
-  release_date: string;
-  end_date: string | null;
-  average_rating?: number;
-  total_reviews?: number;
-  category_id?: string | null;
-  categories: {
-    name: string;
-  };
-}
-
-type TabType = 'now-showing' | 'upcoming';
-
-interface FilterState {
-  categories: string[];
-  ratings: string[];
-  priceRange: [number, number];
-  sortBy: string;
-}
+import { Film, TabType, FilterState } from '@/types/film';
 
 export default function HomePage() {
   const router = useRouter();
@@ -398,7 +371,7 @@ export default function HomePage() {
                               />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center">
-                                <Film className="w-8 h-8 text-slate-600" />
+                                <FilmIcon className="w-8 h-8 text-slate-600" />
                               </div>
                             )}
                             {film.rating && (
@@ -444,7 +417,7 @@ export default function HomePage() {
                   ) : (
                     <div className="p-8 text-center">
                       <div className="w-16 h-16 bg-slate-700/50 rounded-full flex items-center justify-center mx-auto mb-3">
-                        <Film className="w-8 h-8 text-slate-500" />
+                        <FilmIcon className="w-8 h-8 text-slate-500" />
                       </div>
                       <p className="text-slate-400">
                         No movies found for "<span className="text-white font-semibold">{searchQuery}</span>"
@@ -580,7 +553,7 @@ export default function HomePage() {
             ) : films.length === 0 ? (
               <div className="bg-slate-800/40 backdrop-blur-md rounded-2xl p-16 text-center border border-slate-700/50">
                 <div className="w-24 h-24 bg-slate-700/50 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Film className="w-12 h-12 text-slate-500" />
+                  <FilmIcon className="w-12 h-12 text-slate-500" />
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-2">
                   {isSearching ? 'No Movies Found' : 'No Movies Available'}

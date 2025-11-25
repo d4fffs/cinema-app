@@ -8,23 +8,10 @@ import { Clock, Star } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { formatCurrency } from '@/utils/formatCurrency';
 import { formatDuration } from '@/utils/timeFormatter';
+import { Film } from '@/types/film';
 
 interface FilmCardProps {
-  film: {
-    id: string;
-    title: string;
-    description: string | null;
-    duration: number;
-    price: number;
-    image_url: string | null;
-    rating: string | null;
-    status?: string;
-    average_rating?: number;
-    total_reviews?: number;
-    category?: {
-      name: string;
-    };
-  };
+  film: Film;
   index?: number;
 }
 
